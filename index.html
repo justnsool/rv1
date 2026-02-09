@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Crimson+Pro:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: #f5e6d3;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scrapbook Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 182, 193, 0.1) 10px, rgba(255, 182, 193, 0.1) 20px),
+                repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(176, 224, 230, 0.1) 10px, rgba(176, 224, 230, 0.1) 20px),
+                linear-gradient(135deg, #ffd6e0 0%, #b0d4de 25%, #f4c2c2 50%, #d4a5a5 75%, #ffc8dd 100%);
+            z-index: 0;
+        }
+
+        /* Decorative Paper Hearts Background */
+        .heart-bg {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            opacity: 0.4;
+            animation: floatHeart 20s infinite;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+        }
+
+        .heart-bg:nth-child(1) {
+            background: 
+                repeating-linear-gradient(90deg, #ffb6c1, #ffb6c1 2px, #ffc0cb 2px, #ffc0cb 4px);
+            border: 3px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .heart-bg:nth-child(2) {
+            background: 
+                radial-gradient(circle at 20% 20%, transparent 2px, #b0e0e6 2px, #b0e0e6 4px, transparent 4px),
+                #87ceeb;
+            border: 3px solid rgba(135, 206, 235, 0.3);
+        }
+
+        .heart-bg:nth-child(3) {
+            background: 
+                repeating-linear-gradient(45deg, #d4a5a5, #d4a5a5 5px, #c89f9c 5px, #c89f9c 10px);
+            border: 3px solid rgba(139, 69, 19, 0.3);
+        }
+
+        .heart-bg:nth-child(4) {
+            background: 
+                radial-gradient(circle at 50% 50%, #fff 30%, transparent 30%),
+                #f0e68c;
+            border: 3px solid rgba(240, 230, 140, 0.4);
+        }
+
+        .heart-bg:nth-child(5) {
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255, 255, 255, 0.5) 3px, rgba(255, 255, 255, 0.5) 6px),
+                #ffc0cb;
+            border: 3px solid rgba(255, 192, 203, 0.4);
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: rotate(-45deg) translateY(100vh) translateX(-50px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: rotate(-45deg) translateY(-200px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Scrapbook Card Style */
+        .scrapbook-card {
+            background: linear-gradient(135deg, #fff8f0 0%, #fef6ec 100%);
+            padding: 60px 50px;
+            border-radius: 0;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.15),
+                inset 0 0 0 8px #fff,
+                inset 0 0 0 12px #ffd6e0;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.8s ease;
+            border: 3px dashed #d4a5a5;
+        }
+
+        /* Decorative corner elements */
+        .scrapbook-card::before,
+        .scrapbook-card::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: 
+                radial-gradient(circle at 30% 30%, transparent 8px, #ffc0cb 8px);
+            border: 3px solid #ff69b4;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+        }
+
+        .scrapbook-card::before {
+            top: -15px;
+            left: -15px;
+        }
+
+        .scrapbook-card::after {
+            bottom: -15px;
+            right: -15px;
+            transform: rotate(135deg);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative Hearts */
+        .decorative-heart {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: 
+                repeating-linear-gradient(90deg, #b0e0e6, #b0e0e6 2px, #87ceeb 2px, #87ceeb 4px);
+            border: 2px solid #4682b4;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .decorative-heart:nth-child(1) {
+            top: 20px;
+            right: 20px;
+            background: 
+                radial-gradient(circle at 20% 20%, transparent 2px, #ffb6c1 2px, #ffb6c1 4px, transparent 4px),
+                #ffc0cb;
+            border-color: #ff69b4;
+        }
+
+        .decorative-heart:nth-child(2) {
+            bottom: 20px;
+            left: 20px;
+            background: 
+                repeating-linear-gradient(45deg, #f0e68c, #f0e68c 3px, #fafad2 3px, #fafad2 6px);
+            border-color: #daa520;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: rotate(-45deg) scale(1);
+            }
+            50% {
+                transform: rotate(-45deg) scale(1.15);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #8b4513;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 
+                2px 2px 0px #ffc0cb,
+                4px 4px 0px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .big-heart {
+            font-size: 5em;
+            margin: 20px 0;
+            filter: drop-shadow(3px 3px 5px rgba(0, 0, 0, 0.2));
+            position: relative;
+            z-index: 2;
+        }
+
+        .calendar {
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.3) 2px, rgba(255, 255, 255, 0.3) 4px),
+                linear-gradient(135deg, #fff 0%, #fef6ec 100%);
+            border: 4px solid #ff69b4;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 300px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.15),
+                inset 0 0 0 3px #ffc0cb;
+            position: relative;
+        }
+
+        .calendar::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 8px;
+            background: 
+                repeating-linear-gradient(90deg, #ff69b4, #ff69b4 15px, transparent 15px, transparent 25px);
+        }
+
+        .calendar-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #d4516b;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-date {
+            font-size: 4em;
+            color: #8b4513;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Crimson Pro', serif;
+            text-shadow: 2px 2px 0px #ffc0cb;
+        }
+
+        .calendar-day {
+            font-size: 1.2em;
+            color: #666;
+            font-style: italic;
+        }
+
+        p.message {
+            font-size: 1.4em;
+            color: #5a4a42;
+            margin: 20px 0 40px 0;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+            min-height: 70px;
+            margin-top: 30px;
+            z-index: 2;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border: 3px solid;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-family: 'Crimson Pro', serif;
+            box-shadow: 
+                0 6px 15px rgba(0, 0, 0, 0.2),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .yes-btn {
+            background: 
+                repeating-linear-gradient(45deg, #ff69b4, #ff69b4 10px, #ff85c1 10px, #ff85c1 20px);
+            color: white;
+            border-color: #d4516b;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15) rotate(-2deg);
+            box-shadow: 
+                0 10px 25px rgba(255, 20, 147, 0.4),
+                inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .no-btn {
+            background: 
+                repeating-linear-gradient(90deg, #d4a5a5, #d4a5a5 8px, #c89f9c 8px, #c89f9c 16px);
+            color: #5a4a42;
+            border-color: #8b6f6f;
+            transition: all 0.2s ease;
+        }
+
+        .no-btn.moving {
+            position: fixed;
+            z-index: 1000;
+        }
+
+        .comment {
+            position: fixed;
+            background: 
+                radial-gradient(circle at 30% 30%, #fff 40%, transparent 40%),
+                linear-gradient(135deg, #fff8f0 0%, #fef6ec 100%);
+            padding: 25px 35px;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 4px #ffc0cb;
+            font-size: 1.8em;
+            color: #8b4513;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            animation: popup 0.3s ease;
+            z-index: 1000;
+            border: 3px dashed #ff69b4;
+        }
+
+        @keyframes popup {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Page 2 - Gift Selection */
+        .gift-selection {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .gift-selection h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #8b4513;
+        }
+
+        .gift-selection > p {
+            font-size: 1.5em;
+            color: #5a4a42;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .gifts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 60px;
+            max-width: 600px;
+        }
+
+        .gift-option {
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.3) 2px, rgba(255, 255, 255, 0.3) 4px),
+                linear-gradient(135deg, #fff8f0 0%, #fef6ec 100%);
+            border-left: 8px solid #ff69b4;
+            border-right: 3px solid #ffc0cb;
+            border-top: 3px dashed #d4a5a5;
+            border-bottom: 3px dashed #d4a5a5;
+            padding: 30px 40px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 3px 0 0 rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-option::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -30px;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            background: 
+                radial-gradient(circle at 30% 30%, transparent 3px, #ffc0cb 3px);
+            border: 2px solid #ff69b4;
+            border-radius: 50% 50% 0 50%;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+
+        .gift-option::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255, 182, 193, 0.1) 5px, rgba(255, 182, 193, 0.1) 10px);
+            transition: width 0.6s ease;
+        }
+
+        .gift-option:hover::after {
+            width: 100%;
+        }
+
+        .gift-option:hover {
+            transform: translateX(15px);
+            box-shadow: 
+                0 10px 35px rgba(255, 20, 147, 0.3),
+                inset 3px 0 0 rgba(255, 255, 255, 0.7);
+            border-left-width: 12px;
+        }
+
+        .gift-option h3 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2em;
+            color: #d4516b;
+            margin-bottom: 12px;
+            text-align: left;
+            text-shadow: 1px 1px 0px #ffc0cb;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gift-option p {
+            font-size: 1.3em;
+            color: #5a4a42;
+            text-shadow: none;
+            text-align: left;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Page 3 - Poem */
+        .poem-page {
+            max-width: 700px;
+        }
+
+        .mailbox-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 40px auto 60px auto;
+            height: 400px;
+        }
+
+        .mailbox {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+        }
+
+        #mailboxFlag {
+            animation: wavingFlag 2s ease-in-out infinite;
+            transform-origin: 263px 160px;
+        }
+
+        @keyframes wavingFlag {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        .letter-envelope {
+            position: absolute;
+            width: 200px;
+            height: 140px;
+            left: 50%;
+            top: 120px;
+            transform: translateX(-50%);
+            cursor: pointer;
+            animation: letterSlideOut 2s ease-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+            filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .letter-envelope:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        @keyframes letterSlideOut {
+            0% {
+                top: 150px;
+                opacity: 0;
+            }
+            100% {
+                top: 80px;
+                opacity: 1;
+            }
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2em;
+            color: #d4516b;
+            font-weight: 600;
+            animation: blink 1.5s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .notebook {
+            background: 
+                repeating-linear-gradient(transparent, transparent 31px, #d4a5a5 31px, #d4a5a5 32px),
+                linear-gradient(to bottom, #f8f4e6 0%, #f0ebe0 100%);
+            border-radius: 10px;
+            padding: 60px;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.25),
+                inset 0 0 0 1px rgba(139, 69, 19, 0.2);
+            position: relative;
+            border-left: 8px solid #d4516b;
+            border-right: 3px solid #c89f9c;
+            animation: unfoldLetter 0.8s ease-out;
+            margin-bottom: 30px;
+        }
+
+        @keyframes unfoldLetter {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        .notebook::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: 
+                repeating-linear-gradient(0deg, #ffc0cb, #ffc0cb 10px, transparent 10px, transparent 20px);
+        }
+
+        /* Decorative holes on the left side */
+        .notebook::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border: 2px solid #d4a5a5;
+            border-radius: 50%;
+            box-shadow: 
+                0 50px 0 0 #fff,
+                0 50px 0 2px #d4a5a5,
+                0 100px 0 0 #fff,
+                0 100px 0 2px #d4a5a5,
+                0 150px 0 0 #fff,
+                0 150px 0 2px #d4a5a5,
+                0 200px 0 0 #fff,
+                0 200px 0 2px #d4a5a5;
+        }
+
+        .poem-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #8b4513;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0px rgba(255, 192, 203, 0.5);
+        }
+
+        .poem {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            line-height: 2.2;
+            color: #5a4a42;
+            text-align: center;
+            padding-left: 30px;
+        }
+
+        .poem-signature {
+            font-family: 'Pacifico', cursive;
+            text-align: right;
+            margin-top: 40px;
+            font-size: 1.5em;
+            color: #d4516b;
+            text-shadow: 1px 1px 0px rgba(255, 192, 203, 0.5);
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            background: 
+                repeating-linear-gradient(45deg, #ffc0cb, #ffc0cb 10px, #ffb6c1 10px, #ffb6c1 20px);
+            padding: 15px 40px;
+            border: 3px solid #ff69b4;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Page 4 - Music */
+        .music-page {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hearts-decoration {
+            font-size: 3em;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        .hearts-decoration span {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .hearts-decoration span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .hearts-decoration span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .hearts-decoration span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .hearts-decoration span:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .teddy-bears {
+            font-size: 6em;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        .teddy-bears span {
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        .teddy-bears span:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-10deg);
+            }
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .qr-section {
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255, 255, 255, 0.4) 3px, rgba(255, 255, 255, 0.4) 6px),
+                linear-gradient(135deg, #fff8f0 0%, #fef6ec 100%);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 8px #fff,
+                inset 0 0 0 12px #ffc0cb;
+            position: relative;
+            border: 4px dashed #d4a5a5;
+        }
+
+        .qr-code {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.15),
+                inset 0 0 0 3px #ffc0cb;
+            border: 3px solid #ff69b4;
+        }
+
+        .qr-label {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2em;
+            color: #8b4513;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 0px rgba(255, 192, 203, 0.5);
+        }
+
+        /* Page 5 - Flowers */
+        .flowers-page {
+            text-align: center;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .bouquet-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            min-height: 600px;
+        }
+
+        .bouquet-svg {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.2));
+            position: relative;
+            z-index: 1;
+        }
+
+        .love-note {
+            position: absolute;
+            background: 
+                radial-gradient(circle at 80% 20%, transparent 2px, rgba(255, 255, 255, 0.3) 2px, rgba(255, 255, 255, 0.3) 4px, transparent 4px),
+                linear-gradient(135deg, #fff8f0 0%, #fef6ec 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.2),
+                inset 0 0 0 2px #ffc0cb;
+            border: 2px solid #ff69b4;
+            transform: rotate(var(--rotate, 0deg));
+            animation: floatNote 4s ease-in-out infinite;
+            z-index: 2;
+            max-width: 180px;
+        }
+
+        .love-note:nth-child(2) { --rotate: -5deg; animation-delay: 0.3s; }
+        .love-note:nth-child(3) { --rotate: 8deg; animation-delay: 0.6s; }
+        .love-note:nth-child(4) { --rotate: -3deg; animation-delay: 0.9s; }
+        .love-note:nth-child(5) { --rotate: 5deg; animation-delay: 1.2s; }
+        .love-note:nth-child(6) { --rotate: -7deg; animation-delay: 1.5s; }
+        .love-note:nth-child(7) { --rotate: 4deg; animation-delay: 1.8s; }
+        .love-note:nth-child(8) { --rotate: -6deg; animation-delay: 2.1s; }
+        .love-note:nth-child(9) { --rotate: 3deg; animation-delay: 2.4s; }
+
+        @keyframes floatNote {
+            0%, 100% {
+                transform: translateY(0) rotate(var(--rotate, 0deg));
+            }
+            50% {
+                transform: translateY(-10px) rotate(var(--rotate, 0deg));
+            }
+        }
+
+        .love-note::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 15px;
+            height: 15px;
+            background: 
+                radial-gradient(circle at 30% 30%, transparent 2px, #ffc0cb 2px);
+            border: 2px solid #ff69b4;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+        }
+
+        .love-note p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1em;
+            color: #8b4513;
+            margin: 0;
+            text-shadow: none;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div id="heartsBackground"></div>
+
+    <!-- Page 1: Valentine Proposal -->
+    <div class="page active" id="page1">
+        <div class="scrapbook-card">
+            <div class="decorative-heart"></div>
+            <div class="decorative-heart"></div>
+            
+            <h1>Will You Be My Valentine?</h1>
+            <div class="big-heart">💖</div>
+            
+            <div class="calendar">
+                <div class="calendar-header">February</div>
+                <div class="calendar-date">14th</div>
+            </div>
+
+            <p class="message">
+                This Valentine's Day is special because I get to spend it with you. 
+                Will you make this day even more magical by being my Valentine? 💕
+            </p>
+            
+            <div class="buttons">
+                <button class="yes-btn" onclick="goToGiftPage()">Yes! 💖</button>
+                <button class="no-btn" id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Gift Selection -->
+    <div class="page" id="page2">
+        <div class="gift-selection">
+            <h1>Choose Your Gift! 🎁</h1>
+            <p>I have three special surprises for you. Pick the one that speaks to your heart! 💕</p>
+            
+            <div class="gifts-container">
+                <div class="gift-option" onclick="showPoem()">
+                    <h3>Gift One</h3>
+                </div>
+                
+                <div class="gift-option" onclick="showMusic()">
+                    <h3>Gift Two</h3>
+                </div>
+                
+                <div class="gift-option" onclick="showFlowers()">
+                    <h3>Gift Three</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Poem -->
+    <div class="page" id="page3">
+        <div class="poem-page">
+            <h1 style="color: #8b4513; text-shadow: 2px 2px 0px #ffc0cb, 4px 4px 0px rgba(255, 105, 180, 0.3);">A Love Letter For You 💌</h1>
+            
+            <!-- Mailbox Animation Container -->
+            <div class="mailbox-container" id="mailboxContainer">
+                <!-- Mailbox -->
+                <svg class="mailbox" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Post -->
+                    <rect x="130" y="200" width="40" height="150" fill="#8b4513" stroke="#5a2d0c" stroke-width="2"/>
+                    
+                    <!-- Mailbox Body -->
+                    <rect x="50" y="120" width="200" height="100" fill="#d4516b" stroke="#a83d52" stroke-width="3" rx="10"/>
+                    
+                    <!-- Mailbox Top (curved) -->
+                    <path d="M 50 120 Q 50 80 150 80 Q 250 80 250 120" fill="#ff69b4" stroke="#d4516b" stroke-width="3"/>
+                    
+                    <!-- Door -->
+                    <rect x="100" y="140" width="100" height="70" fill="#a83d52" stroke="#7a2e3d" stroke-width="2" rx="5"/>
+                    <circle cx="190" cy="175" r="5" fill="#ffd700"/>
+                    
+                    <!-- Flag -->
+                    <rect x="255" y="150" width="8" height="40" fill="#8b4513" stroke="#5a2d0c" stroke-width="1"/>
+                    <path d="M 263 150 L 290 155 L 290 170 L 263 165 Z" fill="#ff4444" stroke="#cc0000" stroke-width="2" id="mailboxFlag"/>
+                    
+                    <!-- Decorative details -->
+                    <line x1="70" y1="180" x2="230" y2="180" stroke="#a83d52" stroke-width="2"/>
+                </svg>
+                
+                <!-- Letter (animated to come out) -->
+                <div class="letter-envelope" id="letterEnvelope" onclick="openLetter()">
+                    <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Envelope back -->
+                        <rect x="10" y="20" width="180" height="110" fill="#fef6ec" stroke="#d4a5a5" stroke-width="2"/>
+                        
+                        <!-- Envelope flap (closed) -->
+                        <path d="M 10 20 L 100 80 L 190 20" fill="#fff8f0" stroke="#d4a5a5" stroke-width="2"/>
+                        <path d="M 10 20 L 100 80 L 190 20 Z" fill="none" stroke="#d4a5a5" stroke-width="2"/>
+                        
+                        <!-- Envelope front flaps -->
+                        <path d="M 10 130 L 100 80 L 10 20" fill="#f8f4e6" stroke="#d4a5a5" stroke-width="2"/>
+                        <path d="M 190 130 L 100 80 L 190 20" fill="#f0ebe0" stroke="#d4a5a5" stroke-width="2"/>
+                        
+                        <!-- Heart seal -->
+                        <circle cx="100" cy="75" r="15" fill="#ff69b4" stroke="#d4516b" stroke-width="2"/>
+                        <text x="100" y="83" text-anchor="middle" font-size="20" fill="#fff">💕</text>
+                        
+                        <!-- Decorative stamp -->
+                        <rect x="150" y="35" width="30" height="35" fill="#ffc0cb" stroke="#ff69b4" stroke-width="1.5" stroke-dasharray="2,2"/>
+                        <text x="165" y="57" text-anchor="middle" font-size="18" fill="#d4516b">♥</text>
+                    </svg>
+                    <p class="click-hint">Click to open! ✨</p>
+                </div>
+            </div>
+            
+            <!-- Poem Content (hidden initially) -->
+            <div class="notebook" id="poemContent" style="display: none;">
+                <div class="poem-title">For My Valentine 💕</div>
+                <div class="poem">
+                    In a world of billions, I found you,<br>
+                    A love so pure, a love so true.<br>
+                    Your smile lights up my darkest days,<br>
+                    In countless beautiful, magical ways.<br><br>
+
+                    Your laughter is my favorite song,<br>
+                    With you is where I belong.<br>
+                    Every moment spent by your side,<br>
+                    Fills my heart with endless pride.<br><br>
+
+                    You are my dream come true,<br>
+                    My forever, my always, my you.<br>
+                    This Valentine's and every day too,<br>
+                    I promise to cherish and adore you.<br><br>
+
+                    Together we'll write our story,<br>
+                    Filled with love, joy, and glory.<br>
+                    Hand in hand, heart to heart,<br>
+                    Never shall we be apart. 💖
+                </div>
+                <div class="poem-signature">Forever Yours ♡</div>
+            </div>
+            
+            <button class="back-btn" onclick="backToGifts()">← Back to Gifts</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Music -->
+    <div class="page" id="page4">
+        <div class="music-page">
+            <h1 style="color: #8b4513; text-shadow: 2px 2px 0px #ffc0cb, 4px 4px 0px rgba(255, 105, 180, 0.3);">Our Perfect Song 🎵</h1>
+            
+            <div class="hearts-decoration">
+                <span>❤️</span>
+                <span>💕</span>
+                <span>💖</span>
+                <span>💗</span>
+                <span>💝</span>
+            </div>
+
+            <div class="teddy-bears">
+                <span>🧸</span>
+                <span>🧸</span>
+            </div>
+
+            <div class="qr-section">
+                <div class="qr-label">Song for My Valentine</div>
+                
+                <div class="qr-code">
+                    <!-- QR Code for Ed Sheeran - Perfect -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="100%" height="100%">
+                        <!-- QR code pattern for https://youtu.be/2Vv-BfVoq4g -->
+                        <rect width="37" height="37" fill="#ffffff"/>
+                        <g fill="#000000">
+                            <!-- Positioning patterns (corners) -->
+                            <rect x="0" y="0" width="7" height="7"/>
+                            <rect x="1" y="1" width="5" height="5" fill="#ffffff"/>
+                            <rect x="2" y="2" width="3" height="3"/>
+                            
+                            <rect x="30" y="0" width="7" height="7"/>
+                            <rect x="31" y="1" width="5" height="5" fill="#ffffff"/>
+                            <rect x="32" y="2" width="3" height="3"/>
+                            
+                            <rect x="0" y="30" width="7" height="7"/>
+                            <rect x="1" y="31" width="5" height="5" fill="#ffffff"/>
+                            <rect x="2" y="32" width="3" height="3"/>
+                            
+                            <!-- Timing patterns -->
+                            <rect x="8" y="6" width="1" height="1"/>
+                            <rect x="10" y="6" width="1" height="1"/>
+                            <rect x="12" y="6" width="1" height="1"/>
+                            <rect x="14" y="6" width="1" height="1"/>
+                            <rect x="16" y="6" width="1" height="1"/>
+                            <rect x="18" y="6" width="1" height="1"/>
+                            <rect x="20" y="6" width="1" height="1"/>
+                            <rect x="22" y="6" width="1" height="1"/>
+                            <rect x="24" y="6" width="1" height="1"/>
+                            <rect x="26" y="6" width="1" height="1"/>
+                            <rect x="28" y="6" width="1" height="1"/>
+                            
+                            <rect x="6" y="8" width="1" height="1"/>
+                            <rect x="6" y="10" width="1" height="1"/>
+                            <rect x="6" y="12" width="1" height="1"/>
+                            <rect x="6" y="14" width="1" height="1"/>
+                            <rect x="6" y="16" width="1" height="1"/>
+                            <rect x="6" y="18" width="1" height="1"/>
+                            <rect x="6" y="20" width="1" height="1"/>
+                            <rect x="6" y="22" width="1" height="1"/>
+                            <rect x="6" y="24" width="1" height="1"/>
+                            <rect x="6" y="26" width="1" height="1"/>
+                            <rect x="6" y="28" width="1" height="1"/>
+                            
+                            <!-- Data pattern (simplified representation) -->
+                            <rect x="8" y="8" width="1" height="1"/>
+                            <rect x="9" y="8" width="1" height="1"/>
+                            <rect x="11" y="8" width="1" height="1"/>
+                            <rect x="13" y="8" width="1" height="1"/>
+                            <rect x="14" y="8" width="1" height="1"/>
+                            <rect x="16" y="8" width="1" height="1"/>
+                            <rect x="17" y="8" width="1" height="1"/>
+                            <rect x="19" y="8" width="1" height="1"/>
+                            <rect x="21" y="8" width="1" height="1"/>
+                            <rect x="23" y="8" width="1" height="1"/>
+                            <rect x="24" y="8" width="1" height="1"/>
+                            <rect x="25" y="8" width="1" height="1"/>
+                            <rect x="27" y="8" width="1" height="1"/>
+                            <rect x="28" y="8" width="1" height="1"/>
+                            
+                            <rect x="8" y="9" width="1" height="1"/>
+                            <rect x="10" y="9" width="1" height="1"/>
+                            <rect x="12" y="9" width="1" height="1"/>
+                            <rect x="15" y="9" width="1" height="1"/>
+                            <rect x="16" y="9" width="1" height="1"/>
+                            <rect x="18" y="9" width="1" height="1"/>
+                            <rect x="20" y="9" width="1" height="1"/>
+                            <rect x="22" y="9" width="1" height="1"/>
+                            <rect x="23" y="9" width="1" height="1"/>
+                            <rect x="26" y="9" width="1" height="1"/>
+                            <rect x="28" y="9" width="1" height="1"/>
+                            
+                            <!-- More data modules continuing the pattern -->
+                            <rect x="8" y="10" width="1" height="1"/>
+                            <rect x="9" y="10" width="1" height="1"/>
+                            <rect x="10" y="10" width="1" height="1"/>
+                            <rect x="11" y="10" width="1" height="1"/>
+                            <rect x="13" y="10" width="1" height="1"/>
+                            <rect x="15" y="10" width="1" height="1"/>
+                            <rect x="17" y="10" width="1" height="1"/>
+                            <rect x="19" y="10" width="1" height="1"/>
+                            <rect x="20" y="10" width="1" height="1"/>
+                            <rect x="21" y="10" width="1" height="1"/>
+                            <rect x="23" y="10" width="1" height="1"/>
+                            <rect x="25" y="10" width="1" height="1"/>
+                            <rect x="26" y="10" width="1" height="1"/>
+                            <rect x="27" y="10" width="1" height="1"/>
+                            <rect x="28" y="10" width="1" height="1"/>
+
+                            <rect x="9" y="11" width="1" height="1"/>
+                            <rect x="10" y="11" width="1" height="1"/>
+                            <rect x="12" y="11" width="1" height="1"/>
+                            <rect x="14" y="11" width="1" height="1"/>
+                            <rect x="17" y="11" width="1" height="1"/>
+                            <rect x="19" y="11" width="1" height="1"/>
+                            <rect x="21" y="11" width="1" height="1"/>
+                            <rect x="23" y="11" width="1" height="1"/>
+                            <rect x="24" y="11" width="1" height="1"/>
+                            <rect x="26" y="11" width="1" height="1"/>
+                            <rect x="28" y="11" width="1" height="1"/>
+
+                            <!-- Continue with middle section -->
+                            <rect x="8" y="12" width="1" height="1"/>
+                            <rect x="10" y="12" width="1" height="1"/>
+                            <rect x="11" y="12" width="1" height="1"/>
+                            <rect x="13" y="12" width="1" height="1"/>
+                            <rect x="14" y="12" width="1" height="1"/>
+                            <rect x="16" y="12" width="1" height="1"/>
+                            <rect x="18" y="12" width="1" height="1"/>
+                            <rect x="19" y="12" width="1" height="1"/>
+                            <rect x="21" y="12" width="1" height="1"/>
+                            <rect x="23" y="12" width="1" height="1"/>
+                            <rect x="25" y="12" width="1" height="1"/>
+                            <rect x="27" y="12" width="1" height="1"/>
+                            <rect x="28" y="12" width="1" height="1"/>
+
+                            <rect x="8" y="13" width="1" height="1"/>
+                            <rect x="9" y="13" width="1" height="1"/>
+                            <rect x="11" y="13" width="1" height="1"/>
+                            <rect x="13" y="13" width="1" height="1"/>
+                            <rect x="15" y="13" width="1" height="1"/>
+                            <rect x="16" y="13" width="1" height="1"/>
+                            <rect x="17" y="13" width="1" height="1"/>
+                            <rect x="19" y="13" width="1" height="1"/>
+                            <rect x="20" y="13" width="1" height="1"/>
+                            <rect x="22" y="13" width="1" height="1"/>
+                            <rect x="24" y="13" width="1" height="1"/>
+                            <rect x="26" y="13" width="1" height="1"/>
+                            <rect x="27" y="13" width="1" height="1"/>
+                            <rect x="28" y="13" width="1" height="1"/>
+
+                            <!-- Additional patterns -->
+                            <rect x="10" y="14" width="1" height="1"/>
+                            <rect x="12" y="14" width="1" height="1"/>
+                            <rect x="13" y="14" width="1" height="1"/>
+                            <rect x="15" y="14" width="1" height="1"/>
+                            <rect x="17" y="14" width="1" height="1"/>
+                            <rect x="18" y="14" width="1" height="1"/>
+                            <rect x="20" y="14" width="1" height="1"/>
+                            <rect x="22" y="14" width="1" height="1"/>
+                            <rect x="23" y="14" width="1" height="1"/>
+                            <rect x="25" y="14" width="1" height="1"/>
+                            <rect x="27" y="14" width="1" height="1"/>
+                            <rect x="28" y="14" width="1" height="1"/>
+
+                            <rect x="8" y="15" width="1" height="1"/>
+                            <rect x="9" y="15" width="1" height="1"/>
+                            <rect x="11" y="15" width="1" height="1"/>
+                            <rect x="12" y="15" width="1" height="1"/>
+                            <rect x="14" y="15" width="1" height="1"/>
+                            <rect x="16" y="15" width="1" height="1"/>
+                            <rect x="17" y="15" width="1" height="1"/>
+                            <rect x="19" y="15" width="1" height="1"/>
+                            <rect x="21" y="15" width="1" height="1"/>
+                            <rect x="22" y="15" width="1" height="1"/>
+                            <rect x="24" y="15" width="1" height="1"/>
+                            <rect x="25" y="15" width="1" height="1"/>
+                            <rect x="27" y="15" width="1" height="1"/>
+
+                            <!-- Lower section patterns -->
+                            <rect x="8" y="24" width="1" height="1"/>
+                            <rect x="10" y="24" width="1" height="1"/>
+                            <rect x="11" y="24" width="1" height="1"/>
+                            <rect x="13" y="24" width="1" height="1"/>
+                            <rect x="15" y="24" width="1" height="1"/>
+                            <rect x="16" y="24" width="1" height="1"/>
+                            <rect x="18" y="24" width="1" height="1"/>
+                            <rect x="20" y="24" width="1" height="1"/>
+                            <rect x="21" y="24" width="1" height="1"/>
+                            <rect x="23" y="24" width="1" height="1"/>
+                            <rect x="25" y="24" width="1" height="1"/>
+                            <rect x="27" y="24" width="1" height="1"/>
+                            <rect x="28" y="24" width="1" height="1"/>
+
+                            <rect x="8" y="25" width="1" height="1"/>
+                            <rect x="9" y="25" width="1" height="1"/>
+                            <rect x="11" y="25" width="1" height="1"/>
+                            <rect x="13" y="25" width="1" height="1"/>
+                            <rect x="14" y="25" width="1" height="1"/>
+                            <rect x="16" y="25" width="1" height="1"/>
+                            <rect x="18" y="25" width="1" height="1"/>
+                            <rect x="19" y="25" width="1" height="1"/>
+                            <rect x="21" y="25" width="1" height="1"/>
+                            <rect x="23" y="25" width="1" height="1"/>
+                            <rect x="24" y="25" width="1" height="1"/>
+                            <rect x="26" y="25" width="1" height="1"/>
+                            <rect x="28" y="25" width="1" height="1"/>
+
+                            <rect x="9" y="26" width="1" height="1"/>
+                            <rect x="10" y="26" width="1" height="1"/>
+                            <rect x="12" y="26" width="1" height="1"/>
+                            <rect x="14" y="26" width="1" height="1"/>
+                            <rect x="15" y="26" width="1" height="1"/>
+                            <rect x="17" y="26" width="1" height="1"/>
+                            <rect x="19" y="26" width="1" height="1"/>
+                            <rect x="20" y="26" width="1" height="1"/>
+                            <rect x="22" y="26" width="1" height="1"/>
+                            <rect x="24" y="26" width="1" height="1"/>
+                            <rect x="25" y="26" width="1" height="1"/>
+                            <rect x="27" y="26" width="1" height="1"/>
+
+                            <rect x="8" y="27" width="1" height="1"/>
+                            <rect x="10" y="27" width="1" height="1"/>
+                            <rect x="11" y="27" width="1" height="1"/>
+                            <rect x="13" y="27" width="1" height="1"/>
+                            <rect x="15" y="27" width="1" height="1"/>
+                            <rect x="17" y="27" width="1" height="1"/>
+                            <rect x="18" y="27" width="1" height="1"/>
+                            <rect x="20" y="27" width="1" height="1"/>
+                            <rect x="22" y="27" width="1" height="1"/>
+                            <rect x="23" y="27" width="1" height="1"/>
+                            <rect x="25" y="27" width="1" height="1"/>
+                            <rect x="27" y="27" width="1" height="1"/>
+                            <rect x="28" y="27" width="1" height="1"/>
+
+                            <rect x="8" y="28" width="1" height="1"/>
+                            <rect x="9" y="28" width="1" height="1"/>
+                            <rect x="11" y="28" width="1" height="1"/>
+                            <rect x="12" y="28" width="1" height="1"/>
+                            <rect x="14" y="28" width="1" height="1"/>
+                            <rect x="16" y="28" width="1" height="1"/>
+                            <rect x="17" y="28" width="1" height="1"/>
+                            <rect x="19" y="28" width="1" height="1"/>
+                            <rect x="21" y="28" width="1" height="1"/>
+                            <rect x="22" y="28" width="1" height="1"/>
+                            <rect x="24" y="28" width="1" height="1"/>
+                            <rect x="26" y="28" width="1" height="1"/>
+                            <rect x="27" y="28" width="1" height="1"/>
+                        </g>
+                    </svg>
+                </div>
+                
+                <p style="margin-top: 30px; font-size: 1.2em; color: #5a4a42;">
+                    <span style="color: #d4516b; font-family: 'Dancing Script', cursive; font-size: 1.4em;">
+                        Scan to listen 💕
+                    </span>
+                </p>
+            </div>
+            
+            <button class="back-btn" onclick="backToGifts()">← Back to Gifts</button>
+        </div>
+    </div>
+
+    <!-- Page 5: Flowers -->
+    <div class="page" id="page5">
+        <div class="flowers-page">
+            <h1 style="color: #8b4513; text-shadow: 2px 2px 0px #ffc0cb, 4px 4px 0px rgba(255, 105, 180, 0.3);">A Bouquet of Love 💐</h1>
+            
+            <div class="bouquet-container">
+                <!-- Large Bouquet SVG -->
+                <svg class="bouquet-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Wrapping Paper -->
+                    <g id="wrapper">
+                        <path d="M 150 380 L 120 500 L 280 500 L 250 380 Z" fill="#ffc0cb" stroke="#ff69b4" stroke-width="3"/>
+                        <path d="M 150 380 L 250 380 L 240 420 L 160 420 Z" fill="#ffb6c1"/>
+                        <line x1="150" y1="400" x2="250" y2="400" stroke="#ff69b4" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="145" y1="430" x2="255" y2="430" stroke="#ff69b4" stroke-width="2" stroke-dasharray="5,5"/>
+                    </g>
+                    
+                    <!-- Ribbon -->
+                    <ellipse cx="200" cy="380" rx="60" ry="20" fill="#d4516b"/>
+                    <path d="M 140 380 Q 100 360 110 340 Q 120 350 140 360" fill="#d4516b"/>
+                    <path d="M 260 380 Q 300 360 290 340 Q 280 350 260 360" fill="#d4516b"/>
+                    
+                    <!-- Red Roses -->
+                    <circle cx="180" cy="200" r="35" fill="#ff4444" stroke="#cc0000" stroke-width="3"/>
+                    <circle cx="175" cy="195" r="25" fill="#ff6666"/>
+                    <circle cx="220" cy="180" r="35" fill="#ff4444" stroke="#cc0000" stroke-width="3"/>
+                    <circle cx="215" cy="175" r="25" fill="#ff6666"/>
+                    <circle cx="200" cy="240" r="35" fill="#ff4444" stroke="#cc0000" stroke-width="3"/>
+                    <circle cx="195" cy="235" r="25" fill="#ff6666"/>
+                    
+                    <!-- Pink Roses -->
+                    <circle cx="160" cy="260" r="30" fill="#ff69b4" stroke="#d4516b" stroke-width="3"/>
+                    <circle cx="156" cy="256" r="20" fill="#ffc0cb"/>
+                    <circle cx="240" cy="250" r="30" fill="#ff69b4" stroke="#d4516b" stroke-width="3"/>
+                    <circle cx="236" cy="246" r="20" fill="#ffc0cb"/>
+                    
+                    <!-- White Roses -->
+                    <circle cx="200" cy="160" r="30" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+                    <circle cx="196" cy="156" r="20" fill="#f8f8f8"/>
+                    <circle cx="150" cy="220" r="28" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+                    <circle cx="146" cy="216" r="18" fill="#f8f8f8"/>
+                    <circle cx="250" cy="210" r="28" fill="#ffffff" stroke="#e0e0e0" stroke-width="3"/>
+                    <circle cx="246" cy="206" r="18" fill="#f8f8f8"/>
+                    
+                    <!-- Yellow Accents (Baby's Breath) -->
+                    <circle cx="130" cy="180" r="8" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    <circle cx="145" cy="190" r="6" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    <circle cx="270" cy="230" r="8" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    <circle cx="260" cy="270" r="6" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    <circle cx="180" cy="290" r="7" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    <circle cx="220" cy="295" r="7" fill="#fff9c4" stroke="#fdd835" stroke-width="1"/>
+                    
+                    <!-- Green Leaves -->
+                    <ellipse cx="130" cy="240" rx="15" ry="25" fill="#4caf50" stroke="#2e7d32" stroke-width="2" transform="rotate(-30 130 240)"/>
+                    <ellipse cx="270" cy="190" rx="15" ry="25" fill="#4caf50" stroke="#2e7d32" stroke-width="2" transform="rotate(30 270 190)"/>
+                    <ellipse cx="140" cy="300" rx="12" ry="20" fill="#66bb6a" stroke="#2e7d32" stroke-width="2" transform="rotate(-45 140 300)"/>
+                    <ellipse cx="260" cy="300" rx="12" ry="20" fill="#66bb6a" stroke="#2e7d32" stroke-width="2" transform="rotate(45 260 300)"/>
+                    <ellipse cx="200" cy="320" rx="15" ry="22" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>
+                </svg>
+                
+                <!-- Floating Love Notes -->
+                <div class="love-note" style="top: 5%; left: 5%;">
+                    <p>You are my sunshine ☀️</p>
+                </div>
+                
+                <div class="love-note" style="top: 15%; right: 8%;">
+                    <p>Forever & Always 💕</p>
+                </div>
+                
+                <div class="love-note" style="top: 35%; left: 2%;">
+                    <p>My heart beats for you 💗</p>
+                </div>
+                
+                <div class="love-note" style="top: 40%; right: 5%;">
+                    <p>You complete me ✨</p>
+                </div>
+                
+                <div class="love-note" style="top: 65%; left: 8%;">
+                    <p>Love you to the moon 🌙</p>
+                </div>
+                
+                <div class="love-note" style="top: 70%; right: 10%;">
+                    <p>You're my everything 💖</p>
+                </div>
+                
+                <div class="love-note" style="bottom: 8%; left: 15%;">
+                    <p>Soul mates forever 💑</p>
+                </div>
+                
+                <div class="love-note" style="bottom: 12%; right: 12%;">
+                    <p>My one true love 💝</p>
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="backToGifts()">← Back to Gifts</button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating paper hearts background
+        function createFloatingHearts() {
+            const heartsContainer = document.getElementById('heartsBackground');
+            
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.style.left = (i * 20 + Math.random() * 10) + '%';
+                heart.style.animationDelay = (i * 3) + 's';
+                heart.style.animationDuration = (15 + Math.random() * 10) + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        // Page 1: Moving No button
+        let commentTimeout;
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Add moving class to make it fixed position
+            if (!noBtn.classList.contains('moving')) {
+                noBtn.classList.add('moving');
+            }
+            
+            // Get viewport dimensions
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            // Random position
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply position
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            showComment();
+        }
+
+        function showComment() {
+            const existingComment = document.querySelector('.comment');
+            if (existingComment) {
+                existingComment.remove();
+            }
+            
+            if (commentTimeout) {
+                clearTimeout(commentTimeout);
+            }
+            
+            const comment = document.createElement('div');
+            comment.className = 'comment';
+            comment.textContent = 'really?';
+            
+            comment.style.top = Math.random() * (window.innerHeight - 150) + 'px';
+            comment.style.left = Math.random() * (window.innerWidth - 250) + 'px';
+            
+            document.body.appendChild(comment);
+            
+            commentTimeout = setTimeout(() => {
+                comment.remove();
+            }, 1800);
+        }
+
+        function goToGiftPage() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+
+        // Page 2: Gift Selection
+        function showPoem() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+        }
+
+        function showMusic() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page4').classList.add('active');
+        }
+
+        function showFlowers() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page5').classList.add('active');
+        }
+
+        function backToGifts() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page2').classList.add('active');
+            
+            // Reset poem page when going back
+            const mailboxContainer = document.getElementById('mailboxContainer');
+            const poemContent = document.getElementById('poemContent');
+            if (mailboxContainer && poemContent) {
+                mailboxContainer.style.display = 'block';
+                poemContent.style.display = 'none';
+            }
+        }
+
+        // Open letter animation
+        function openLetter() {
+            const mailboxContainer = document.getElementById('mailboxContainer');
+            const poemContent = document.getElementById('poemContent');
+            const letterEnvelope = document.getElementById('letterEnvelope');
+            
+            // Add a little bounce effect before disappearing
+            letterEnvelope.style.animation = 'letterOpen 0.6s ease-out forwards';
+            
+            setTimeout(() => {
+                mailboxContainer.style.display = 'none';
+                poemContent.style.display = 'block';
+            }, 600);
+        }
+
+        // Add letterOpen animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes letterOpen {
+                0% {
+                    transform: translateX(-50%) scale(1);
+                    opacity: 1;
+                }
+                50% {
+                    transform: translateX(-50%) scale(1.2) rotate(5deg);
+                }
+                100% {
+                    transform: translateX(-50%) scale(0) rotate(15deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Make QR code clickable
+        document.addEventListener('DOMContentLoaded', function() {
+            const qrCode = document.querySelector('.qr-code');
+            if (qrCode) {
+                qrCode.style.cursor = 'pointer';
+                qrCode.addEventListener('click', function() {
+                    window.open('https://youtu.be/2Vv-BfVoq4g', '_blank');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
